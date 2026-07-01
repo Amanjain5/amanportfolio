@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aman Bhansali Jain — Full-Stack Engineer</title>
+  <meta name="description"
+    content="Full-Stack Engineer — React, Node.js, AWS. Building fast, scalable web products from Indore, India.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alkatra:wght@400;500;600;700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Playwrite+HU:wght@100..400&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/<unique-path>/script.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="cur"></div>
+  <div id="cur2"></div>
+  <div id="prog"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="n-logo">AJ<em>.</em></a>
+    <div class="n-status">
+      <span class="status-pulse"></span>
+      <span>Indore, India · <span id="local-time">--:-- --</span> · Focus: Backends & DevOps</span>
+    </div>
+    <div class="n-links">
+      <a href="#about" class="n-link">About</a>
+      <a href="#skills" class="n-link">Skills</a>
+      <a href="#proj-wrap" class="n-link">Projects</a>
+      <a href="#experience" class="n-link">Experience</a>
+      <a href="#contact" class="n-link">Contact</a>
+    </div>
+    <a href="mailto:amanjain4499@gmail.com" class="n-cta">Hire Me ↗</a>
+    <button id="ntog" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div id="ndrawer">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#proj-wrap">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:amanjain4499@gmail.com">Hire Me ↗</a>
+  </div>
+
+  <!-- HERO -->
+  <header id="hero">
+    <!-- LEFT: content panel -->
+    <div id="hero-l">
+      <div id="hcnt">
+        <div class="h-ey"><span class="h-dot"></span><span class="h-ey-roles" id="h-roles"><span
+              class="h-ey-role active">Full-Stack Engineer</span><span class="h-ey-role">React Architect</span><span
+              class="h-ey-role">DevOps Builder</span><span class="h-ey-role">API Designer</span></span> &nbsp;·&nbsp;
+          Open to Work</div>
+        <div class="h-nm">Aman<br><em>Bhansali Jain</em></div>
+        <p class="h-bio">Building fast, scalable web products — from design-system NPM libraries and healthcare PWAs to
+          production APIs and containerised AWS deployments.</p>
+        <div class="h-ctas">
+          <a href="#proj-wrap" class="btn btn-gold">View Projects</a>
+          <a href="mailto:amanjain4499@gmail.com" class="btn">Hire Me ↗</a>
+          <a href="Aman_Bhansali_Jain_Resume.pdf" download="Aman_Bhansali_Jain_Resume.pdf" class="btn">Download CV ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: constellation network visual -->
+    <div id="hero-r">
+      <div id="hero-r-bg"></div>
+
+      <!-- Layer 1: Blur blob -->
+      <div class="blur-blob"></div>
+
+      <!-- Layer 2: SVG Network graph — dense web -->
+      <svg id="net-svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="glow-lg">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="lineGlow">
+            <feGaussianBlur stdDeviation="2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Globe hemisphere at bottom — dense grid -->
+        <g class="globe-arcs">
+          <!-- Horizontal arcs -->
+          <path class="globe-line" d="M -20,480 Q 300,370 620,480" />
+          <path class="globe-line" d="M 0,510 Q 300,410 600,510" />
+          <path class="globe-line" d="M 20,535 Q 300,445 580,535" />
+          <path class="globe-line" d="M 50,558 Q 300,478 550,558" />
+          <path class="globe-line-fine" d="M 80,578 Q 300,508 520,578" />
+          <path class="globe-line-fine" d="M 120,595 Q 300,540 480,595" />
+          <!-- Vertical/meridian arcs -->
+          <path class="globe-line" d="M 100,600 Q 110,470 160,380" />
+          <path class="globe-line" d="M 180,600 Q 185,460 220,370" />
+          <path class="globe-line" d="M 260,600 Q 265,450 290,370" />
+          <path class="globe-line" d="M 340,600 Q 335,450 310,370" />
+          <path class="globe-line" d="M 420,600 Q 415,460 380,370" />
+          <path class="globe-line" d="M 500,600 Q 490,470 440,380" />
+          <path class="globe-line-fine" d="M 570,600 Q 555,490 500,400" />
+          <path class="globe-line-fine" d="M 50,600 Q 55,490 90,410" />
+        </g>
+
+        <!-- Radial ray lines from each major node (faint outward lines) -->
+        <g class="net-rays">
+          <!-- Rays from AUTH (250,90) -->
+          <line class="net-ray" x1="250" y1="90" x2="180" y2="20" />
+          <line class="net-ray" x1="250" y1="90" x2="310" y2="15" />
+          <line class="net-ray" x1="250" y1="90" x2="185" y2="150" />
+          <!-- Rays from MOBILE (490,70) -->
+          <line class="net-ray" x1="490" y1="70" x2="560" y2="15" />
+          <line class="net-ray" x1="490" y1="70" x2="580" y2="95" />
+          <line class="net-ray" x1="490" y1="70" x2="440" y2="10" />
+          <!-- Rays from DATABASE (130,250) -->
+          <line class="net-ray" x1="130" y1="250" x2="40" y2="210" />
+          <line class="net-ray" x1="130" y1="250" x2="50" y2="310" />
+          <line class="net-ray" x1="130" y1="250" x2="70" y2="170" />
+          <!-- Rays from PAYMENTS (340,270) -->
+          <line class="net-ray" x1="340" y1="270" x2="390" y2="340" />
+          <line class="net-ray" x1="340" y1="270" x2="270" y2="330" />
+          <!-- Rays from CACHE (520,230) -->
+          <line class="net-ray" x1="520" y1="230" x2="590" y2="180" />
+          <line class="net-ray" x1="520" y1="230" x2="590" y2="280" />
+          <line class="net-ray" x1="520" y1="230" x2="570" y2="140" />
+          <!-- Rays from QUEUE (480,370) -->
+          <line class="net-ray" x1="480" y1="370" x2="560" y2="340" />
+          <line class="net-ray" x1="480" y1="370" x2="560" y2="420" />
+        </g>
+
+        <!-- Primary network connections — flowing dashed lines -->
+        <g class="net-connections">
+          <!-- AUTH ↔ MOBILE -->
+          <line class="net-flow" x1="250" y1="90" x2="490" y2="70" />
+          <!-- AUTH ↔ DATABASE -->
+          <line class="net-flow" x1="250" y1="90" x2="130" y2="250" />
+          <!-- AUTH ↔ PAYMENTS -->
+          <line class="net-flow-r" x1="250" y1="90" x2="340" y2="270" />
+          <!-- AUTH ↔ CACHE -->
+          <line class="net-flow-r" x1="250" y1="90" x2="520" y2="230" />
+          <!-- DATABASE ↔ PAYMENTS -->
+          <line class="net-flow" x1="130" y1="250" x2="340" y2="270" />
+          <!-- DATABASE ↔ QUEUE -->
+          <line class="net-flow-r" x1="130" y1="250" x2="480" y2="370" />
+          <!-- PAYMENTS ↔ CACHE -->
+          <line class="net-flow" x1="340" y1="270" x2="520" y2="230" />
+          <!-- PAYMENTS ↔ QUEUE -->
+          <line class="net-flow-r" x1="340" y1="270" x2="480" y2="370" />
+          <!-- PAYMENTS ↔ MOBILE -->
+          <line class="net-flow" x1="340" y1="270" x2="490" y2="70" />
+          <!-- MOBILE ↔ CACHE -->
+          <line class="net-flow" x1="490" y1="70" x2="520" y2="230" />
+          <!-- CACHE ↔ QUEUE -->
+          <line class="net-flow-r" x1="520" y1="230" x2="480" y2="370" />
+          <!-- DATABASE ↔ globe nodes -->
+          <line class="net-flow-r" x1="130" y1="250" x2="160" y2="380" />
+          <line class="net-flow" x1="130" y1="250" x2="220" y2="370" />
+          <!-- QUEUE ↔ globe nodes -->
+          <line class="net-flow" x1="480" y1="370" x2="440" y2="420" />
+          <line class="net-flow-r" x1="480" y1="370" x2="500" y2="440" />
+          <!-- PAYMENTS ↔ globe -->
+          <line class="net-flow" x1="340" y1="270" x2="310" y2="370" />
+          <line class="net-flow-r" x1="340" y1="270" x2="290" y2="370" />
+          <!-- Cross connections for density -->
+          <line class="net-flow-r" x1="130" y1="250" x2="520" y2="230" />
+          <line class="net-flow" x1="490" y1="70" x2="480" y2="370" />
+        </g>
+
+        <!-- Primary node dots — large with strong glow -->
+        <g filter="url(#glow-lg)">
+          <circle class="net-dot-lg" cx="250" cy="90" r="6" />
+          <circle class="net-dot-lg" cx="490" cy="70" r="5.5" />
+          <circle class="net-dot-lg" cx="130" cy="250" r="6" />
+          <circle class="net-dot-lg" cx="340" cy="270" r="7" />
+          <circle class="net-dot-lg" cx="520" cy="230" r="5.5" />
+          <circle class="net-dot-lg" cx="480" cy="370" r="5.5" />
+        </g>
+
+        <!-- Secondary intersection dots on connections -->
+        <g filter="url(#glow)">
+          <!-- Midpoints of major connections -->
+          <circle class="net-dot" cx="370" cy="80" r="3" />
+          <circle class="net-dot" cx="190" cy="170" r="3" />
+          <circle class="net-dot" cx="295" cy="180" r="2.5" />
+          <circle class="net-dot" cx="430" cy="250" r="3" />
+          <circle class="net-dot" cx="235" cy="260" r="2.5" />
+          <circle class="net-dot" cx="410" cy="320" r="3" />
+          <circle class="net-dot" cx="500" cy="300" r="2.5" />
+          <circle class="net-dot" cx="385" cy="170" r="2.5" />
+          <circle class="net-dot" cx="310" cy="320" r="2.5" />
+        </g>
+
+        <!-- Globe dots — scattered across the hemisphere -->
+        <g filter="url(#glow)" opacity="0.7">
+          <circle class="net-dot" cx="160" cy="380" r="3.5" />
+          <circle class="net-dot" cx="220" cy="370" r="3" />
+          <circle class="net-dot" cx="290" cy="370" r="3" />
+          <circle class="net-dot" cx="310" cy="370" r="2.5" />
+          <circle class="net-dot" cx="380" cy="380" r="3" />
+          <circle class="net-dot" cx="440" cy="380" r="3" />
+          <circle class="net-dot" cx="500" cy="400" r="3" />
+          <circle class="net-dot" cx="180" cy="420" r="2.5" />
+          <circle class="net-dot" cx="260" cy="410" r="2" />
+          <circle class="net-dot" cx="350" cy="410" r="2.5" />
+          <circle class="net-dot" cx="440" cy="420" r="2.5" />
+          <circle class="net-dot" cx="130" cy="450" r="2" />
+          <circle class="net-dot" cx="230" cy="450" r="2" />
+          <circle class="net-dot" cx="320" cy="445" r="2" />
+          <circle class="net-dot" cx="400" cy="450" r="2" />
+          <circle class="net-dot" cx="480" cy="445" r="2" />
+          <circle class="net-dot" cx="170" cy="480" r="1.5" />
+          <circle class="net-dot" cx="280" cy="475" r="1.5" />
+          <circle class="net-dot" cx="370" cy="480" r="1.5" />
+          <circle class="net-dot" cx="450" cy="475" r="1.5" />
+          <circle class="net-dot" cx="540" cy="450" r="1.5" />
+          <circle class="net-dot" cx="80" cy="430" r="1.5" />
+        </g>
+      </svg>
+
+      <!-- Layer 3: Service label cards -->
+      <div class="svc-card" style="left:36%;top:10%">Auth</div>
+      <div class="svc-card" style="left:76%;top:6%">Mobile</div>
+      <div class="svc-card" style="left:14%;top:37%">Database</div>
+      <div class="svc-card" style="left:50%;top:40%">Payments</div>
+      <div class="svc-card" style="left:82%;top:33%">Cache</div>
+      <div class="svc-card" style="left:74%;top:56%">Queue</div>
+
+      <!-- Layer 4: Sparkle particles — dense across network -->
+      <div class="sparkle" style="width:6px;height:6px;left:22%;top:12%;--dur:3.2s;--delay:0s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:60%;top:8%;--dur:2.8s;--delay:0.4s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:88%;top:18%;--dur:3.6s;--delay:0.8s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:32%;top:22%;--dur:2.5s;--delay:1.2s"></div>
+      <div class="sparkle" style="width:6px;height:6px;left:52%;top:20%;--dur:4s;--delay:0.2s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:94%;top:40%;--dur:3s;--delay:1.6s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:8%;top:48%;--dur:3.4s;--delay:0.6s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:42%;top:48%;--dur:2.6s;--delay:1s"></div>
+      <div class="sparkle" style="width:6px;height:6px;left:68%;top:42%;--dur:3.8s;--delay:0.3s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:26%;top:62%;--dur:2.9s;--delay:1.4s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:58%;top:64%;--dur:3.1s;--delay:0.7s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:84%;top:58%;--dur:2.7s;--delay:1.8s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:38%;top:72%;--dur:3.5s;--delay:0.5s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:12%;top:72%;--dur:3.3s;--delay:1.1s"></div>
+      <div class="sparkle" style="width:6px;height:6px;left:92%;top:68%;--dur:2.4s;--delay:0.9s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:48%;top:32%;--dur:3.0s;--delay:0.15s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:72%;top:28%;--dur:2.3s;--delay:0.55s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:16%;top:28%;--dur:3.7s;--delay:1.3s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:78%;top:78%;--dur:2.6s;--delay:0.85s"></div>
+      <div class="sparkle" style="width:6px;height:6px;left:30%;top:82%;--dur:3.4s;--delay:1.7s"></div>
+      <div class="sparkle" style="width:4px;height:4px;left:62%;top:78%;--dur:2.8s;--delay:0.35s"></div>
+      <div class="sparkle" style="width:5px;height:5px;left:5%;top:32%;--dur:3.9s;--delay:1.05s"></div>
+    </div>
+
+    <!-- GIANT TYPE: absolute, spans full hero, z:5 (below hero-l z:10) -->
+    <div id="hero-type" aria-hidden="true">
+      <div class="htr">
+        <div class="hti">
+          <div class="htw"><span class="hta">FULL</span><span class="htb">FULL</span></div>
+        </div>
+      </div>
+      <div class="htr">
+        <div class="hti">
+          <div class="htw"><span class="hta">STACK</span><span class="htb">STACK</span></div>
+        </div>
+      </div>
+      <div class="htr">
+        <div class="hti">
+          <div class="htw"><span class="hta">ENG.</span><span class="htb">ENG.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS: inside hero-r bottom-right -->
+    <div id="hstats">
+      <div class="hsg">
+        <div>
+          <div class="hsn">3+</div>
+          <div class="hsl">Years Exp.</div>
+        </div>
+        <div>
+          <div class="hsn">10k+</div>
+          <div class="hsl">Users Served</div>
+        </div>
+        <div>
+          <div class="hsn">5</div>
+          <div class="hsl">Prod. Projects</div>
+        </div>
+      </div>
+      <div class="hrl">
+        <a href="https://github.com/amanjain5" target="_blank" rel="noopener" class="hl">GitHub</a>
+        <a href="https://www.linkedin.com/in/amanbhansali7 " target="_blank" rel="noopener" class="hl">LinkedIn</a>
+        <a href="mailto:amanjain4499@gmail.com" class="hl">Email</a>
+      </div>
+    </div>
+    <div id="hscr">
+      <div class="hscr-ln"></div><span>Scroll</span>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="mqw" aria-hidden="true">
+    <div class="mqt" id="mqt">
+      <div class="mqi"><span class="mqs">✦</span>React.js<span class="mqs">✦</span>Next.js<span
+          class="mqs">✦</span>Node.js<span class="mqs">✦</span>PostgreSQL<span class="mqs">✦</span>Docker<span
+          class="mqs">✦</span>AWS EC2<span class="mqs">✦</span>TypeScript<span class="mqs">✦</span>Tailwind CSS<span
+          class="mqs">✦</span>Express.js<span class="mqs">✦</span>JWT Auth<span class="mqs">✦</span>NGINX<span
+          class="mqs">✦</span>MongoDB<span class="mqs">✦</span>Redux<span class="mqs">✦</span></div>
+      <div class="mqi"><span class="mqs">✦</span>React.js<span class="mqs">✦</span>Next.js<span
+          class="mqs">✦</span>Node.js<span class="mqs">✦</span>PostgreSQL<span class="mqs">✦</span>Docker<span
+          class="mqs">✦</span>AWS EC2<span class="mqs">✦</span>TypeScript<span class="mqs">✦</span>Tailwind CSS<span
+          class="mqs">✦</span>Express.js<span class="mqs">✦</span>JWT Auth<span class="mqs">✦</span>NGINX<span
+          class="mqs">✦</span>MongoDB<span class="mqs">✦</span>Redux<span class="mqs">✦</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="lbl rv">About Me</div>
+    <h2 class="sh rv d1">Engineer,<br>Architect,<br><em>Builder.</em></h2>
+    <div class="ag">
+      <div class="at rv d2">
+        <p>I'm a <strong>Full-Stack Engineer</strong> based in Indore, India, with three years of professional
+          experience across healthcare platforms, insurance products, algorithmic trading tools, and enterprise sales
+          software.</p>
+        <p>My stack is <strong>React / Next.js</strong> on the frontend, <strong>Node.js + PostgreSQL</strong> on the
+          backend, deployed to AWS via Docker. I've shipped systems serving <strong>10,000+ concurrent users</strong>
+          and authored open-source tooling published to NPM.</p>
+        <p>I care deeply about correctness, performance, and leaving codebases better than I found them. Fluent in
+          AI-assisted development with Copilot, Cursor, and prompt engineering.</p>
+        <div class="ctr-row">
+          <div class="ctr">
+            <div class="ctr-n"><span class="cn" data-n="3">0</span><span>+</span></div>
+            <div class="ctr-l">Years Exp.</div>
+          </div>
+          <div class="ctr">
+            <div class="ctr-n"><span class="cn" data-n="4">0</span></div>
+            <div class="ctr-l">Companies</div>
+          </div>
+          <div class="ctr">
+            <div class="ctr-n"><span class="cn" data-n="10">0</span><span>k+</span></div>
+            <div class="ctr-l">Users Served</div>
+          </div>
+          <div class="ctr">
+            <div class="ctr-n"><span class="cn" data-n="5">0</span></div>
+            <div class="ctr-l">Prod. Projects</div>
+          </div>
+        </div>
+      </div>
+      <div class="rv d3">
+        <div class="ic">
+          <div class="ic-l">Currently</div>
+          <div class="ic-t">Software Engineer at <strong>Lemnyscate Idea Centre</strong> — building the Eumetise
+            healthcare PWA and Infinity Layout Library NPM package.</div>
+        </div>
+        <div class="ic">
+          <div class="ic-l">Specialisation</div>
+          <div class="ic-t"><strong>React architecture, API design,</strong> and <strong>DevOps-complete
+              delivery</strong> — from database schema to NGINX config.</div>
+        </div>
+        <div class="ic">
+          <div class="ic-l">Education</div>
+          <div class="ic-t">B.Tech, Information Technology — Chameli Devi Group of Institutes, 2021.</div>
+        </div>
+        <div class="ic">
+          <div class="ic-l">Beyond Code</div>
+          <div class="ic-t">College chess champion. 5+ advanced programming workshops. Mentored junior developers
+            through code review.</div>
+        </div>
+      </div>
+
+      <!-- Live DevOps Dashboard Panel -->
+      <div class="system-dashboard rv d4">
+        <div class="metric-card">
+          <span class="metric-lbl">API Server Health</span>
+          <div class="metric-value">
+            <span class="status-pulse" style="background:#4ADE80; box-shadow:0 0 6px #4ADE80"></span>
+            <span style="font-size: 11px; font-weight: 700; letter-spacing:0.04em;">ACTIVE (6/6)</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-lbl">Database Latency</span>
+          <div class="metric-value" id="db-latency">4 ms</div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-lbl">Live Cluster Uptime</span>
+          <div class="metric-value" id="metrics-uptime"
+            style="font-size: 13px; font-weight:600; font-family: monospace;">99.98270%</div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-lbl">NPM Library Loads</span>
+          <div class="metric-value" id="npm-downloads">12,850+</div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="lbl rv">Tech Stack</div>
+    <h2 class="sh rv d1">Tools I<br>Build With.</h2>
+    <div class="skg">
+      <div class="rv d1">
+        <div class="sk-lbl">Frontend</div>
+        <div class="sk-pills"><span class="sp hi">React.js</span><span class="sp hi">Next.js</span><span
+            class="sp hi">TypeScript</span><span class="sp hi">Tailwind CSS</span><span class="sp">Angular</span><span
+            class="sp">Redux</span><span class="sp">Framer Motion</span><span class="sp">Material-UI</span></div>
+      </div>
+      <div class="rv d2">
+        <div class="sk-lbl">Backend</div>
+        <div class="sk-pills"><span class="sp hi">Node.js</span><span class="sp hi">Express.js</span><span
+            class="sp">PHP</span><span class="sp">REST APIs</span><span class="sp">JWT Auth</span></div>
+      </div>
+      <div class="rv d3">
+        <div class="sk-lbl">Database & Storage</div>
+        <div class="sk-pills"><span class="sp hi">PostgreSQL</span><span class="sp hi">AWS S3</span><span
+            class="sp">MongoDB</span><span class="sp">SQL</span></div>
+      </div>
+      <div class="rv d4">
+        <div class="sk-lbl">DevOps & Cloud</div>
+        <div class="sk-pills"><span class="sp hi">Docker</span><span class="sp hi">AWS EC2</span><span
+            class="sp">NGINX</span><span class="sp">PM2</span><span class="sp">Git</span></div>
+      </div>
+      <div class="rv d5">
+        <div class="sk-lbl">Languages</div>
+        <div class="sk-pills"><span class="sp hi">JavaScript ES6+</span><span class="sp">HTML5</span><span
+            class="sp">CSS3</span></div>
+      </div>
+      <div class="rv d5">
+        <div class="sk-lbl">AI Dev Tools</div>
+        <div class="sk-pills"><span class="sp">GitHub Copilot</span><span class="sp">Cursor</span><span
+            class="sp">Prompt Engineering</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALGORITHM SANDBOX -->
+  <section id="algo-sandbox">
+    <div class="lbl rv">Algorithm Sandbox</div>
+    <h2 class="sh rv d1">Dijkstra<br>Pathfinder.</h2>
+    <div class="sandbox-container rv d2">
+      <div class="grid-wrap">
+        <div class="grid-board" id="grid-board"></div>
+      </div>
+      <div class="sandbox-controls">
+        <h3 class="h-nm" style="font-size: 20px; margin-bottom: 8px;">Interactive Pathfinder</h3>
+        <p class="h-bio" style="max-width: 100%; margin-bottom: 12px; color: var(--cr70);">Draw walls on the grid by
+          clicking and dragging, then click Visualize to see Dijkstra's shortest-path algorithm navigate from the Start
+          (green) to the Target (red) dynamically in real-time.</p>
+        <div class="h-ctas">
+          <button id="btn-visualize" class="btn btn-gold">Visualize Dijkstra</button>
+          <button id="btn-clear-board" class="btn">Clear Grid</button>
+          <button id="btn-maze" class="btn">Generate Maze</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <div id="proj-wrap">
+    <div id="proj-hd">
+      <div class="lbl rv">Selected Work</div>
+      <h2 class="sh rv d1">Projects.</h2>
+    </div>
+    <div id="ps">
+
+      <article class="pc">
+        <div class="pc-tab"><span class="pc-tab-num">01/05</span><span class="pc-tab-title">Close More — CRM</span>
+        </div>
+        <div class="pc-n">01</div>
+        <div>
+          <div class="pc-idx">01 / 05</div>
+          <div class="pc-badge">⭐ Solo Full-Stack · 2025</div>
+          <h3 class="pc-ttl">Close More —<br>Sales Lifecycle CRM</h3>
+          <p class="pc-bdy">Built solo from blank repo to AWS production. PostgreSQL schema, configurable deal pipeline,
+            JWT + bcrypt + RBAC, S3 file service with signed URLs, Docker Compose, EC2 + NGINX + PM2. Every layer owned
+            by me.</p>
+          <div class="pc-imp">Multi-tenant production system with full audit trails and configurable pipeline stages.
+          </div>
+          <button class="btn btn-arch btn-gold" data-proj-id="crm">Architecture Details</button>
+        </div>
+        <div class="pc-r">
+          <div>
+            <div class="pc-tl">Stack</div>
+            <div class="techs"><span class="tp">Next.js</span><span class="tp">Node.js</span><span
+                class="tp">PostgreSQL</span><span class="tp">Docker</span><span class="tp">AWS EC2</span><span
+                class="tp">S3</span><span class="tp">JWT</span><span class="tp">NGINX</span></div>
+          </div>
+          <ul class="pc-list">
+            <li>Schema: Contacts, Deals, Pipelines, Activity Logs</li>
+            <li>JWT + bcrypt + RBAC + protected middleware</li>
+            <li>S3 attachments with signed URL generation</li>
+            <li>Docker Compose · EC2 + NGINX deployment</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pc-tab"><span class="pc-tab-num">02/05</span><span class="pc-tab-title">Infinity Layout
+            Library</span></div>
+        <div class="pc-n">02</div>
+        <div>
+          <div class="pc-idx">02 / 05</div>
+          <div class="pc-badge">OSS Author · NPM · 2025</div>
+          <h3 class="pc-ttl">Infinity<br>Layout Library</h3>
+          <p class="pc-bdy">NPM package eliminating pixel-based media queries entirely. A mathematical scaling system
+            derives typography and layout values from a design-token architecture across every screen size. No
+            breakpoints needed.</p>
+          <div class="pc-imp">Published on NPM. Eliminates responsive boilerplate completely.</div>
+          <button class="btn btn-arch btn-gold" data-proj-id="layout">Architecture Details</button>
+        </div>
+        <div class="pc-r">
+          <div>
+            <div class="pc-tl">Stack</div>
+            <div class="techs"><span class="tp">TypeScript</span><span class="tp">NPM</span><span class="tp">Design
+                Tokens</span><span class="tp">Responsive Math</span></div>
+          </div>
+          <ul class="pc-list">
+            <li>Mathematical scaling — no manual breakpoints</li>
+            <li>Design token architecture for type + spacing</li>
+            <li>Published and maintained on NPM</li>
+          </ul>
+          <div><a href="https://github.com/amanjain5" target="_blank" rel="noopener" class="pc-lnk">View on
+              GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pc-tab"><span class="pc-tab-num">03/05</span><span class="pc-tab-title">Eumetise — Healthcare</span>
+        </div>
+        <div class="pc-n">03</div>
+        <div>
+          <div class="pc-idx">03 / 05</div>
+          <div class="pc-badge">Frontend Lead · Healthcare PWA · 2025</div>
+          <h3 class="pc-ttl">Eumetise —<br>Healthcare Platform</h3>
+          <p class="pc-bdy">Led mobile UI for a healthcare PWA. Complex workflows — ABHA identity, consent management,
+            digital health records, virtual ward — delivered as a navigable mobile experience via a drawer-based modular
+            interface.</p>
+          <div class="pc-imp">Supports ABHA identity, consent flows, and real-time health records on mobile.</div>
+          <button class="btn btn-arch btn-gold" data-proj-id="healthcare">Architecture Details</button>
+        </div>
+        <div class="pc-r">
+          <div>
+            <div class="pc-tl">Stack</div>
+            <div class="techs"><span class="tp">React</span><span class="tp">PWA</span><span class="tp">ABHA
+                API</span><span class="tp">Tailwind CSS</span></div>
+          </div>
+          <ul class="pc-list">
+            <li>Drawer-based modular UI for contextual workflows</li>
+            <li>ABHA identity + consent management</li>
+            <li>Virtual ward patient health tracking</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pc-tab"><span class="pc-tab-num">04/05</span><span class="pc-tab-title">Ehomequote —
+            Insurance</span></div>
+        <div class="pc-n">04</div>
+        <div>
+          <div class="pc-idx">04 / 05</div>
+          <div class="pc-badge">Frontend Lead · Scale · 2024</div>
+          <h3 class="pc-ttl">Ehomequote —<br>Insurance Platform</h3>
+          <p class="pc-bdy">Stabilised a high-traffic insurance quotation platform at 10,000+ concurrent users through
+            targeted memory and DOM render optimisations — no rebuild required. Integrated Jernoya and Trusted Form
+            APIs.</p>
+          <div class="pc-imp">Stable at 10,000+ concurrent users. Zero downtime after optimisations.</div>
+          <button class="btn btn-arch btn-gold" data-proj-id="insurance">Architecture Details</button>
+        </div>
+        <div class="pc-r">
+          <div>
+            <div class="pc-tl">Stack</div>
+            <div class="techs"><span class="tp">React</span><span class="tp">Redux</span><span class="tp">Trusted
+                Form</span><span class="tp">Jernoya API</span></div>
+          </div>
+          <ul class="pc-list">
+            <li>Stable under 10k+ concurrent users</li>
+            <li>Third-party API integration</li>
+            <li>Memory + DOM render optimisation</li>
+            <li>Code review for two junior developers</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="pc">
+        <div class="pc-tab"><span class="pc-tab-num">05/05</span><span class="pc-tab-title">Medcord — Medical
+            Records</span></div>
+        <div class="pc-n">05</div>
+        <div>
+          <div class="pc-idx">05 / 05</div>
+          <div class="pc-badge">Personal Project · Full-Stack</div>
+          <h3 class="pc-ttl">Medcord —<br>Medical Records</h3>
+          <p class="pc-bdy">Secure full-stack medical records app with role-based access control. Patients, doctors, and
+            admins each see only what their role permits — designed with medical data privacy standards in mind.</p>
+          <div class="pc-imp">End-to-end product ownership with compliance awareness.</div>
+          <button class="btn btn-arch btn-gold" data-proj-id="medical">Architecture Details</button>
+        </div>
+        <div class="pc-r">
+          <div>
+            <div class="pc-tl">Stack</div>
+            <div class="techs"><span class="tp">React</span><span class="tp">Node.js</span><span
+                class="tp">MongoDB</span><span class="tp">Express</span><span class="tp">RBAC</span></div>
+          </div>
+          <ul class="pc-list">
+            <li>RBAC with role-aware API endpoints</li>
+            <li>Medical data privacy compliance design</li>
+            <li>Responsive UI with solid state management</li>
+          </ul>
+          <div><a href="https://github.com/Amanjain5" target="_blank" rel="noopener" class="pc-lnk">View on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="lbl rv">Experience</div>
+    <h2 class="sh rv d1">Where I've<br>Worked.</h2>
+    <div class="tl">
+      <div class="tl-it rv d1">
+        <div class="tl-dot"></div>
+        <div class="tl-row">
+          <div class="tl-role">Software Engineer</div>
+          <div class="tl-dt">Nov 2025 — Present</div>
+        </div>
+        <div class="tl-co">Lemnyscate Idea Centre · Indore, MP</div>
+        <ul class="tl-li">
+          <li>Designed and published Infinity Layout Library to NPM — mathematical responsive UI without media queries.
+          </li>
+          <li>Built mobile PWA UI for Eumetise — ABHA identity, consent management, virtual ward workflows.</li>
+          <li>Architected drawer-based modular interface for contextual feature delivery on mobile.</li>
+        </ul>
+      </div>
+      <div class="tl-it rv d2">
+        <div class="tl-dot"></div>
+        <div class="tl-row">
+          <div class="tl-role">Software Engineer</div>
+          <div class="tl-dt">Mar 2025 — Oct 2025</div>
+        </div>
+        <div class="tl-co">Tech Applied Well Technology · Remote</div>
+        <ul class="tl-li">
+          <li>Architected and delivered Close More CRM solo — schema design to AWS production deployment.</li>
+          <li>Full Node.js/Express backend, PostgreSQL schema, JWT auth, S3, Docker + NGINX stack.</li>
+        </ul>
+      </div>
+      <div class="tl-it rv d3">
+        <div class="tl-dot"></div>
+        <div class="tl-row">
+          <div class="tl-role">Junior Software Developer</div>
+          <div class="tl-dt">Dec 2023 — Jan 2025</div>
+        </div>
+        <div class="tl-co">Seize the Ads · Indore, MP</div>
+        <ul class="tl-li">
+          <li>Frontend lead on Ehomequote — stabilised at 10k+ concurrent users.</li>
+          <li>Led AlgoToday algorithmic trading platform with 3FA and real-time trading.</li>
+          <li>Integrated Trusted Form + Jernoya; mentored two developers via code review.</li>
+        </ul>
+      </div>
+      <div class="tl-it rv d4">
+        <div class="tl-dot"></div>
+        <div class="tl-row">
+          <div class="tl-role">Associate Software Developer</div>
+          <div class="tl-dt">Jun 2023 — Nov 2023</div>
+        </div>
+        <div class="tl-co">MangoIT Solution · Indore, MP</div>
+        <ul class="tl-li">
+          <li>Improved Thomascook page load times via query optimisation and caching strategies.</li>
+        </ul>
+      </div>
+      <div class="tl-it rv d5">
+        <div class="tl-dot"></div>
+        <div class="tl-row">
+          <div class="tl-role">Frontend Developer Intern</div>
+          <div class="tl-dt">Nov 2022 — Apr 2023</div>
+        </div>
+        <div class="tl-co">CodersID · Indore, MP</div>
+        <ul class="tl-li">
+          <li>Built responsive React components — pagination, sliders, performance-optimised rendering.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="ct-g">
+      <div class="rv">
+        <div class="lbl">Get In Touch</div>
+        <div class="ct-big">LET'S<br><em>BUILD</em><br>TOGETHER.</div>
+        <p class="ct-sub">Open to full-time engineering roles and freelance projects. I work best on products that need
+          real rigour — code that scales and lasts.</p>
+        <div>
+          <a href="mailto:amanjain4499@gmail.com" class="ct-row">
+            <div>
+              <div class="ct-lbl">Email</div>
+              <div class="ct-val">amanjain4499@gmail.com</div>
+            </div><span class="ct-ar">↗</span>
+          </a>
+          <a href="https://github.com/amanjain5" target="_blank" rel="noopener" class="ct-row">
+            <div>
+              <div class="ct-lbl">GitHub</div>
+              <div class="ct-val">github.com/amanjain5</div>
+            </div><span class="ct-ar">↗</span>
+          </a>
+          <a href="tel:+919630152559" class="ct-row">
+            <div>
+              <div class="ct-lbl">Phone</div>
+              <div class="ct-val">+91 9630152559</div>
+            </div><span class="ct-ar">↗</span>
+          </a>
+          <a href="https://www.linkedin.com/in/amanbhansali7 " target="_blank" rel="noopener" class="ct-row">
+            <div>
+              <div class="ct-lbl">LinkedIn</div>
+              <div class="ct-val">linkedin.com/in/amanbhansali</div>
+            </div><span class="ct-ar">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="ct-box" id="recruiter-box"
+          style="min-height: 400px; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div class="wizard-progress">
+              <div class="wizard-progress-bar" id="wizard-progress-bar" style="width: 33.3%;"></div>
+            </div>
+
+            <!-- Step 1: Purpose -->
+            <div class="wizard-step active" data-step="1">
+              <div class="ct-box-t" style="margin-bottom: 8px;">Let's Build Something</div>
+              <p class="ct-box-b" style="margin-bottom: 16px;">Select the type of collaboration you are looking for:</p>
+              <div class="wizard-options">
+                <button class="wizard-opt-btn" data-val="fulltime">Full-Time Opportunities 💼</button>
+                <button class="wizard-opt-btn" data-val="freelance">Freelance / Consulting 🚀</button>
+                <button class="wizard-opt-btn" data-val="hello">Just Saying Hello 👋</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Technical Focus -->
+            <div class="wizard-step" data-step="2">
+              <div class="ct-box-t" style="margin-bottom: 8px;">Technical Focus</div>
+              <p class="ct-box-b" style="margin-bottom: 16px;">What primary area is this project/role centered on?</p>
+              <div class="wizard-options">
+                <button class="wizard-opt-btn" data-val="fullstack">Full-Stack Engineering (React + Node)</button>
+                <button class="wizard-opt-btn" data-val="frontend">Frontend / React Architect</button>
+                <button class="wizard-opt-btn" data-val="devops">Backend / DevOps Delivery</button>
+              </div>
+              <div class="wizard-navs">
+                <button class="btn" id="wizard-back-1" style="width: 100%;">Back</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Send Message -->
+            <div class="wizard-step" data-step="3">
+              <div class="ct-box-t" style="margin-bottom: 8px;">Send Message</div>
+              <p class="ct-box-b" style="margin-bottom: 12px;">Fill in your details below to get connected directly:</p>
+              <input type="text" id="wizard-name" class="wizard-input" placeholder="Your Name"
+                style="margin-bottom: 10px;">
+              <input type="email" id="wizard-email" class="wizard-input" placeholder="Your Email"
+                style="margin-bottom: 10px;">
+              <textarea id="wizard-msg" class="wizard-input" placeholder="Tell me a bit about your role or project..."
+                style="margin-bottom: 12px;"></textarea>
+              <div class="wizard-navs">
+                <button class="btn" id="wizard-back-2">Back</button>
+                <button class="btn btn-gold" id="wizard-submit">Connect →</button>
+              </div>
+            </div>
+
+            <!-- Success State -->
+            <div class="wizard-success" id="wizard-success">
+              <div class="success-icon">✓</div>
+              <div class="ct-box-t" style="margin-bottom: 8px;">Message Prepared!</div>
+              <p class="ct-box-b" style="margin-bottom: 20px;">Your mail client has been opened with your routed contact
+                choice. Let's build together.</p>
+              <button class="btn" id="wizard-reset" style="width: 100%;">Reset Form</button>
+            </div>
+          </div>
+
+          <div class="ct-box-loc" style="margin-top: 22px; padding-top: 18px; border-top: .5px solid var(--b1)">
+            <div class="ct-box-loc-l">Based In</div>
+            <div class="ct-box-loc-v">Janki Nagar, Indore, MP, India — Remote worldwide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-nm">Aman Bhansali Jain</div>
+    <div class="f-ls">
+      <a href="https://github.com/amanjain5" target="_blank" rel="noopener" class="f-a">GitHub</a>
+      <a href="https://www.linkedin.com/in/amanbhansali7" target="_blank" rel="noopener" class="f-a">LinkedIn</a>
+      <a href="mailto:amanjain4499@gmail.com" class="f-a">Email</a>
+      <a href="#" class="f-a">Top ↑</a>
+    </div>
+    <div class="f-cp">© 2025</div>
+  </footer>
+
+  <!-- ARCHITECTURE DIAGRAM MODAL -->
+  <div class="arch-modal-backdrop" id="arch-modal-backdrop">
+    <div class="arch-modal-box">
+      <button class="arch-close" id="arch-close" aria-label="Close modal">✕</button>
+      <div class="arch-title" id="arch-title">Project Architecture</div>
+      <p class="arch-desc" id="arch-desc">Hover over any infrastructure node in the diagram below to inspect scaling
+        specs, APIs, and container structures.</p>
+      <div class="arch-svg-container" id="arch-svg-container">
+        <!-- SVG injected dynamically in JS -->
+      </div>
+      <div class="arch-tooltip-pane" id="arch-tooltip-pane">
+        Hover over an infrastructure node above to view systems details.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>

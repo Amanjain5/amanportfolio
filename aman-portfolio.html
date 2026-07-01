@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aman Bhansali Jain | Full-Stack Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Aman Bhansali Jain, a full-stack engineer building scalable React, Node.js, PostgreSQL, Docker, and AWS products from Indore, India."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --bg-soft: #fbf7f1;
+      --panel: rgba(255, 252, 247, 0.74);
+      --text: #1e1c1a;
+      --muted: #665f58;
+      --line: rgba(30, 28, 26, 0.12);
+      --accent: #b34b2e;
+      --accent-dark: #7f321c;
+      --accent-soft: rgba(179, 75, 46, 0.1);
+      --shadow: 0 24px 60px rgba(60, 35, 18, 0.12);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(179, 75, 46, 0.12), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(114, 145, 114, 0.12), transparent 28%),
+        linear-gradient(180deg, #f8f4ed 0%, #f1ebe2 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-shell::before,
+    .page-shell::after {
+      content: "";
+      position: fixed;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 50%;
+      filter: blur(50px);
+      z-index: -1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .page-shell::before {
+      top: -8rem;
+      right: -8rem;
+      background: rgba(179, 75, 46, 0.18);
+    }
+
+    .page-shell::after {
+      bottom: -10rem;
+      left: -8rem;
+      background: rgba(74, 111, 98, 0.16);
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(248, 244, 237, 0.72);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav.scrolled {
+      border-color: var(--line);
+      background: rgba(248, 244, 237, 0.92);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section-card,
+    .project,
+    .timeline-item,
+    .contact-panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-copy {
+      border-radius: 36px;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(30, 28, 26, 0.08);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f47c43, #9d2f18);
+      box-shadow: 0 0 0 0.4rem rgba(179, 75, 46, 0.12);
+    }
+
+    h1,
+    h2,
+    h3,
+    .stat-value {
+      font-family: "Cormorant Garamond", serif;
+      letter-spacing: -0.04em;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(3.4rem, 9vw, 6.8rem);
+      line-height: 0.9;
+      margin-top: 1rem;
+      max-width: 9ch;
+    }
+
+    .hero-copy p {
+      max-width: 44rem;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin: 1.4rem 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .button {
+      background: var(--accent);
+      color: #fff8f1;
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--text);
+      border: 1px solid rgba(30, 28, 26, 0.08);
+    }
+
+    .button:hover,
+    .button-secondary:hover,
+    .button:focus-visible,
+    .button-secondary:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .meta-pill {
+      padding: 1rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(30, 28, 26, 0.08);
+    }
+
+    .meta-pill strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-pill span {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .hero-card {
+      border-radius: 32px;
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .mini-tag {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .focus-card,
+    .skill-chip,
+    .stat-card {
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(30, 28, 26, 0.08);
+    }
+
+    .focus-card {
+      padding: 1rem;
+      min-height: 7.5rem;
+    }
+
+    .focus-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .focus-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.94rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat-card {
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--accent-dark);
+    }
+
+    .stat-label {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    section {
+      padding: 1.25rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 40rem;
+      line-height: 1.7;
+    }
+
+    .section-card {
+      border-radius: 30px;
+      padding: 1.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.2rem;
+    }
+
+    .about-copy p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-content: flex-start;
+    }
+
+    .skill-chip {
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .project {
+      border-radius: 28px;
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .project-kicker {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .project h3 {
+      font-size: 2rem;
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tags span {
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .project-links a {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      border-radius: 26px;
+      padding: 1.35rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.25rem;
+    }
+
+    .timeline-meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .timeline-meta strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .timeline-copy h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-copy ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.2rem;
+    }
+
+    .contact-panel {
+      border-radius: 30px;
+      padding: 1.5rem;
+    }
+
+    .contact-panel p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(30, 28, 26, 0.08);
+    }
+
+    .contact-link strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-link span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .availability {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .availability .stat-card {
+      min-height: 7.5rem;
+    }
+
+    footer {
+      padding: 0 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .timeline-item,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-meta,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner,
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 0.9rem;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+      }
+
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="nav" id="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top">Aman<span>.</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <div class="eyebrow">Full-Stack Engineer • Indore, India • Open to Work</div>
+            <h1>Aman Bhansali Jain</h1>
+            <p>
+              I build production web products that stay fast under pressure. My work spans React and Next.js
+              interfaces, Node.js APIs, PostgreSQL data design, Dockerized delivery, and AWS deployments for
+              products used in healthcare, insurance, and enterprise workflows.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="mailto:amanjain4499@gmail.com">Hire Me</a>
+              <a class="button-secondary" href="https://github.com/amanjain5" target="_blank" rel="noopener">GitHub</a>
+              <a class="button-secondary" href="https://www.linkedin.com/in/amanbhansali7" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <div class="hero-meta">
+              <div class="meta-pill">
+                <strong>3+ years</strong>
+                <span>Professional experience across product engineering, performance work, and delivery.</span>
+              </div>
+              <div class="meta-pill">
+                <strong>10,000+</strong>
+                <span>Concurrent users supported on production-facing insurance and platform systems.</span>
+              </div>
+              <div class="meta-pill">
+                <strong>React to AWS</strong>
+                <span>Hands-on ownership from front-end experience to backend architecture and deployment.</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card reveal">
+            <div class="hero-card-top">
+              <div>
+                <div class="mini-tag">Current focus</div>
+                <h2>Shipping reliable full-stack products</h2>
+              </div>
+            </div>
+
+            <div class="focus-grid">
+              <article class="focus-card">
+                <h3>Frontend</h3>
+                <p>React, Next.js, TypeScript, responsive systems, and product interfaces that feel quick and stable.</p>
+              </article>
+              <article class="focus-card">
+                <h3>Backend</h3>
+                <p>Node.js, Express, APIs, auth flows, PostgreSQL schemas, and production-ready business logic.</p>
+              </article>
+              <article class="focus-card">
+                <h3>DevOps</h3>
+                <p>Docker, NGINX, EC2, and deployment paths that are maintainable beyond launch day.</p>
+              </article>
+              <article class="focus-card">
+                <h3>Domains</h3>
+                <p>Healthcare, CRM, insurance, and workflow-heavy products where reliability matters.</p>
+              </article>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-value">4</div>
+                <span class="stat-label">Recent roles across product teams in Indore.</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">5</div>
+                <span class="stat-label">Highlighted portfolio projects across business-critical domains.</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">24/7</div>
+                <span class="stat-label">Mindset for maintainability, not just demos.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="mini-tag">About</div>
+              <h2>Engineer first, design-aware, product-minded</h2>
+            </div>
+            <p>
+              I enjoy projects where the interface, data model, and deployment story all need to work together cleanly.
+            </p>
+          </div>
+
+          <div class="section-card about-grid reveal">
+            <div class="about-copy">
+              <p>
+                I am a full-stack engineer based in Indore, India. Over the last three years, I have worked on
+                healthcare systems, lead-generation products, internal business software, and responsive user
+                interfaces that need to perform well at scale.
+              </p>
+              <p>
+                My strongest lane is connecting product clarity with technical execution: shaping the UI, designing
+                the API, modeling the data, and deploying the final system with confidence. I care about readable code,
+                solid structure, and products that remain useful after the first release.
+              </p>
+            </div>
+            <div class="skills-wrap" aria-label="Skills">
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Next.js</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Express.js</span>
+              <span class="skill-chip">PostgreSQL</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">Docker</span>
+              <span class="skill-chip">AWS EC2</span>
+              <span class="skill-chip">AWS S3</span>
+              <span class="skill-chip">NGINX</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">Redux</span>
+              <span class="skill-chip">REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="mini-tag">Selected work</div>
+              <h2>Projects that show range and ownership</h2>
+            </div>
+            <p>
+              These are the projects that best represent Aman’s ability to build interfaces, systems, and shipping pipelines end to end.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project reveal">
+              <div class="project-kicker">
+                <span>Solo Full-Stack Build</span>
+                <span>2025</span>
+              </div>
+              <h3>Close More CRM</h3>
+              <p>
+                Built from a blank repo to AWS production with deal pipelines, secure auth, PostgreSQL schema design,
+                file handling, and a containerized deployment flow.
+              </p>
+              <div class="tags">
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+                <span>AWS EC2</span>
+              </div>
+              <div class="project-links">
+                <a href="https://closemore.in/" target="_blank" rel="noopener">Visit Live Site</a>
+                <a href="https://github.com/amanjain5" target="_blank" rel="noopener">View GitHub</a>
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project-kicker">
+                <span>Healthcare Platform</span>
+                <span>PWA</span>
+              </div>
+              <h3>Eumetise</h3>
+              <p>
+                Delivered a mobile-oriented healthcare experience with navigable workflows, digital record handling,
+                and domain-specific flows designed for doctors and care operations.
+              </p>
+              <div class="tags">
+                <span>React</span>
+                <span>PWA</span>
+                <span>Healthcare UX</span>
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project-kicker">
+                <span>High-Traffic Insurance</span>
+                <span>Performance</span>
+              </div>
+              <h3>Ehomequote</h3>
+              <p>
+                Worked on a quotation platform serving heavy bursts of traffic, focusing on Redux-driven rendering
+                efficiency, third-party API integrations, and stable user flows under load.
+              </p>
+              <div class="tags">
+                <span>React</span>
+                <span>Redux</span>
+                <span>API Integration</span>
+              </div>
+              <div class="project-links">
+                <a href="https://ehomequote.co/" target="_blank" rel="noopener">Visit Live Site</a>
+              </div>
+            </article>
+
+            <article class="project reveal">
+              <div class="project-kicker">
+                <span>Secure Medical System</span>
+                <span>Portal</span>
+              </div>
+              <h3>Medcord</h3>
+              <p>
+                Built secure portal experiences for medical records with role-based access, protected data flows, and
+                backend handling geared toward privacy-sensitive use cases.
+              </p>
+              <div class="tags">
+                <span>Node.js</span>
+                <span>MongoDB</span>
+                <span>RBAC</span>
+              </div>
+              <div class="project-links">
+                <a href="https://medcord.in/" target="_blank" rel="noopener">Visit Live Site</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="mini-tag">Experience</div>
+              <h2>Recent roles and impact</h2>
+            </div>
+            <p>
+              A concise view of the teams Aman has contributed to and the kind of work he has owned.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <strong>Lemnyscate Idea Centre</strong>
+                <span>Indore, MP</span>
+              </div>
+              <div class="timeline-copy">
+                <h3>Full-Stack Engineer</h3>
+                <ul>
+                  <li>Architected and delivered Close More CRM from schema design through AWS production deployment.</li>
+                  <li>Built Node.js and Express backend systems with JWT auth, PostgreSQL, S3, Docker, and NGINX.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <strong>Seize the Ads</strong>
+                <span>Indore, MP</span>
+              </div>
+              <div class="timeline-copy">
+                <h3>Frontend Engineer</h3>
+                <ul>
+                  <li>Worked on product-facing interfaces with React and performance-minded UI implementation.</li>
+                  <li>Helped translate product requirements into maintainable frontend structure.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <strong>MangoIT Solution</strong>
+                <span>Indore, MP</span>
+              </div>
+              <div class="timeline-copy">
+                <h3>Software Developer</h3>
+                <ul>
+                  <li>Contributed to responsive product development and feature delivery across web interfaces.</li>
+                  <li>Collaborated across development needs spanning UI work and implementation detail.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item reveal">
+              <div class="timeline-meta">
+                <strong>CodersID</strong>
+                <span>Indore, MP</span>
+              </div>
+              <div class="timeline-copy">
+                <h3>React Developer</h3>
+                <ul>
+                  <li>Built responsive React components including pagination, sliders, and performance-focused UI pieces.</li>
+                  <li>Strengthened frontend fundamentals around reusable components and user-facing polish.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="mini-tag">Contact</div>
+              <h2>Open to full-time roles and freelance builds</h2>
+            </div>
+            <p>
+              Best fit: teams that need someone comfortable moving from UI detail to backend logic to deployment setup.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-panel reveal">
+              <p>
+                If you are hiring for a full-stack role, need a React and Node.js builder, or want help shipping a
+                product with cleaner architecture, Aman is available for conversations.
+              </p>
+              <div class="contact-list">
+                <a class="contact-link" href="mailto:amanjain4499@gmail.com">
+                  <div>
+                    <strong>Email</strong>
+                    <span>amanjain4499@gmail.com</span>
+                  </div>
+                  <span>Write now</span>
+                </a>
+                <a class="contact-link" href="https://github.com/amanjain5" target="_blank" rel="noopener">
+                  <div>
+                    <strong>GitHub</strong>
+                    <span>github.com/amanjain5</span>
+                  </div>
+                  <span>See code</span>
+                </a>
+                <a class="contact-link" href="https://www.linkedin.com/in/amanbhansali7" target="_blank" rel="noopener">
+                  <div>
+                    <strong>LinkedIn</strong>
+                    <span>linkedin.com/in/amanbhansali7</span>
+                  </div>
+                  <span>Connect</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="availability reveal">
+              <div class="stat-card">
+                <div class="stat-value">Remote</div>
+                <span class="stat-label">Based in Janki Nagar, Indore, MP, India and available to work with distributed teams.</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">Full-Stack</div>
+                <span class="stat-label">Strongest in React, Node.js, PostgreSQL, Docker, and AWS-backed product work.</span>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">Reliable</div>
+                <span class="stat-label">Most useful on systems that need both shipping speed and long-term structure.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        Aman Bhansali Jain • Full-Stack Engineer • Built for clear storytelling and maintainable code.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById("nav");
+      var items = document.querySelectorAll(".reveal");
+
+      function updateNav() {
+        if (window.scrollY > 10) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      items.forEach(function (item) {
+        observer.observe(item);
+      });
+
+      updateNav();
+      window.addEventListener("scroll", updateNav, { passive: true });
+    })();
+  </script>
+</body>
+</html>
