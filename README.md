@@ -12,6 +12,7 @@ Full-stack software engineer based in Indore, India, with 3+ years of software d
 | Project | Focus |
 | --- | --- |
 | [CloseMore](https://closemore.in/) | Sales CRM: contacts, deals, configurable pipelines, activity logging and role-aware workflows |
+| [CaratLogic](https://caratlogic.com/) — Freelance frontend | Inventory SaaS for gems, diamonds and gold; React, TypeScript, React Query and Redux UI improvements |
 | [Tawpic](https://qa.tawpic.in/) (QA environment) | Digital onboarding, authentication and password-reset OTP workflows |
 | [Medcord](https://medcord.in/) | Medical records workflows, role-based access and protected APIs |
 | [Dynamic Form Builder](https://github.com/Amanjain5/Dynamic-Form) | React and TypeScript, live form preview, validation and local drafts |
